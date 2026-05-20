@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-lakehouse-accelerator"
+version = "0.1.0"
+description = "End-to-end modern data engineering project for retail lakehouse analytics."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "duckdb>=0.10.0",
+  "pandas>=2.1.0",
+  "pyarrow>=14.0.0",
+  "pydantic>=2.5.0",
+  "pyyaml>=6.0.1",
+  "typer>=0.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4.0",
+  "ruff>=0.3.0",
+]
+orchestration = [
+  "dagster>=1.6.0",
+  "dagster-webserver>=1.6.0",
+  "dbt-core>=1.7.0",
+  "dbt-duckdb>=1.7.0",
+]
+
+[project.scripts]
+retail-lakehouse = "retail_lakehouse.pipeline:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

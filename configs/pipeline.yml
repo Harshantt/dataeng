@@ -1,0 +1,16 @@
+run_date: "2026-05-20"
+seed: 42
+customers: 750
+products: 120
+orders: 3500
+days: 45
+channels:
+  - web
+  - mobile
+  - marketplace
+regions:
+  - north
+  - south
+  - east
+  - west
+  - central

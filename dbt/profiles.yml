@@ -1,0 +1,7 @@
+retail_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../warehouse/retail.duckdb
+      threads: 4
